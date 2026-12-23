@@ -1,0 +1,28 @@
+# Build
+build/
+cmake-build-*/
+*.o
+*.out
+*.exe
+*.a
+*.so
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+.venv/
+__pycache__/
+
+# Local tools and credentials
+.codex/
+.agents/
+.aws/
+
+# Local notes
+BRAINSTORM_CHAT.md
+AGENTS.md
+
+# Logs
+*.log

@@ -1,0 +1,33 @@
+#ifndef AtomArray_HPP
+#define AtomArray_HPP
+
+#include <cstdlib>
+#include <cstdint>
+#include <stdexcept>
+#include <utility>
+#include <unordered_map>
+#include <new>
+#include <memory>
+
+class AtomArray
+{
+private:
+    int width;
+    int height;
+    std::unique_ptr<std::unique_ptr<uint64_t[]>[]> grid;
+    std::unordered_map<uint64_t, std::pair<int, int>> included;
+
+public:
+    AtomArray(int width, int height);
+    AtomArray(const AtomArray &) = delete;
+    AtomArray &operator=(const AtomArray &) = delete;
+    bool is_occupied(int x, int y) const;
+    bool right_x_y(int x, int y) const;
+    bool add(uint64_t atom_id, int x, int y);
+    bool move_atom(uint64_t atom_id, int x, int y);
+    bool remove(uint64_t atom_id, int x, int y);
+    std::pair<int, int> get_coordinates(uint64_t atom_id) const;
+    const std::unordered_map<uint64_t, std::pair<int, int>> &get_positions() const;
+};
+
+#endif
