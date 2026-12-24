@@ -7,3 +7,8 @@ Frame Camera::shoot(uint64_t timestamp)
 {
     return Frame(++next_frame_id, camera_id, timestamp, atomArray.get_positions());
 }
+
+uint64_t Camera::get_camera_id() const
+{
+    return camera_id;
+}

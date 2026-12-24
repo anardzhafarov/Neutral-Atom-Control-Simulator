@@ -16,6 +16,7 @@ public:
     Camera(uint64_t camera_id, AtomArray &atomArray);
 
     Frame shoot(uint64_t timestamp);
+    uint64_t get_camera_id() const;
 };
 
 #endif // CAMERA_HPP
