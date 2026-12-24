@@ -20,10 +20,11 @@ void Controller::receive_frame(uint64_t timestamp)
     }
 
     Camera_Entry camera_entity = capture_shot.top();
-    Camera &toMake = camera_entity.camera.get();
     capture_shot.pop();
 
+    Camera &toMake = camera_entity.camera.get();
     Frame newFrame = toMake.shoot(timestamp);
+
     add_latest_frame(toMake.get_camera_id(), newFrame);
 
     capture_shot.push(Camera_Entry{std::ref(toMake), camera_entity.last_used, timestamp});
@@ -40,23 +41,33 @@ void Controller::add_latest_frame(uint64_t camera_id, Frame &frame)
         last_frames.at(camera_id) = std::move(frame);
     }
 
-    if (!freshest_frame)
+    if (freshest_frame)
     {
         if (freshest_frame.value() < frame.get_timestamp())
         {
-            freshest_frame = frame.get_timestamp();
+            freshest_frame = frame.get_camera_id();
         }
     }
     else
     {
-        freshest_frame = frame.get_timestamp();
+        freshest_frame = frame.get_camera_id();
     }
 }
 
-void Controller::make_a_shot(uint64_t timestamp)
-{
-    Camera_Entry camera_entry = laser_fire.top();
-    laser_fire.pop();
+// void Controller::make_a_shot(uint64_t timestamp, std::funct<void(Atom)>)
+// {
+//     if (!freshest_frame)
+//     {
+//         return;
+//     }
 
-    Laser curr_laser = lasers.
-}
+//     Laser curr_laser = lasers[next_laser++ % num_lasers];
+//     Frame &curr_frame = last_frames.at(*freshest_frame);
+//     std::unordered_map<uint64_t, std::pair<int, int>> positions = curr_frame.get_positions();
+//     for (auto &[atom_id, coordinates] : positions)
+//     {
+//         curr_laser.fire()
+//     }
+
+//     curr_laser.fire()
+// }

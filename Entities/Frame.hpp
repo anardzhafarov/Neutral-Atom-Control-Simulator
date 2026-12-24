@@ -25,6 +25,8 @@ public:
 
     bool contains(uint64_t atom_id) const;
 
+    std::unordered_map<uint64_t, std::pair<int, int>> get_positions() const;
+
     std::pair<int, int> get_coordinates(uint64_t atom_id) const;
 
     uint64_t size() const;

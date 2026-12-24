@@ -28,6 +28,11 @@ std::pair<int, int> Frame::get_coordinates(uint64_t atom_id) const
     return positions.at(atom_id);
 }
 
+std::unordered_map<uint64_t, std::pair<int, int>> Frame::get_positions() const
+{
+    return positions;
+}
+
 uint64_t Frame::size() const
 {
     return positions.size();
