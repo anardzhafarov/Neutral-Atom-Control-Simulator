@@ -54,7 +54,7 @@ void Controller::add_latest_frame(uint64_t camera_id, Frame &frame)
     }
 }
 
-void Controller::make_a_shot(uint64_t timestamp, std::function<void(Atom)>)
+void Controller::make_a_shot(uint64_t timestamp, Operation &operation)
 {
     if (!freshest_frame)
     {
