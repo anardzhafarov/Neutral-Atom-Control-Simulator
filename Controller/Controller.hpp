@@ -20,6 +20,8 @@ private:
     // using Cameras = std::unordered_map<uint64_t, Cam_Ref> &;
     using Cameras = std::queue<Cam_Ref> &;
     using Lasers = std::unique_ptr<std::reference_wrapper<Laser>[]> &;
+    using Operation = std::function<bool(AtomArray &, uint64_t, int, int)>;
+
     uint64_t num_lasers;
     uint64_t next_laser = 1;
 
@@ -50,7 +52,7 @@ private:
 public:
     Controller(Cameras cameras, Lasers &lasers, uint64_t num_lasers);
     void receive_frame(uint64_t timestamp);
-    void make_a_shot(uint64_t timestamp);
+    void make_a_shot(uint64_t timestamp, Operation &operation);
     void add_latest_frame(uint64_t camera_id, Frame &frame);
 
     // bool execute(uint64_t camera)

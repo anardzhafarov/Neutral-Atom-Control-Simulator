@@ -54,20 +54,20 @@ void Controller::add_latest_frame(uint64_t camera_id, Frame &frame)
     }
 }
 
-// void Controller::make_a_shot(uint64_t timestamp, std::funct<void(Atom)>)
-// {
-//     if (!freshest_frame)
-//     {
-//         return;
-//     }
+void Controller::make_a_shot(uint64_t timestamp, std::function<void(Atom)>)
+{
+    if (!freshest_frame)
+    {
+        return;
+    }
 
-//     Laser curr_laser = lasers[next_laser++ % num_lasers];
-//     Frame &curr_frame = last_frames.at(*freshest_frame);
-//     std::unordered_map<uint64_t, std::pair<int, int>> positions = curr_frame.get_positions();
-//     for (auto &[atom_id, coordinates] : positions)
-//     {
-//         curr_laser.fire()
-//     }
+    Laser curr_laser = lasers[next_laser++ % num_lasers];
+    Frame &curr_frame = last_frames.at(*freshest_frame);
+    std::unordered_map<uint64_t, std::pair<int, int>> positions = curr_frame.get_positions();
+    for (auto &[atom_id, coordinates] : positions)
+    {
+        curr_laser.fire()
+    }
 
-//     curr_laser.fire()
-// }
+    curr_laser.fire()
+}
