@@ -1,14 +1,11 @@
 #include "Controller.hpp"
 
-Controller::Controller(Cameras &cameras, Lasers lasers, uint64_t num_lasers)
-    : num_lasers(num_lasers), cameras(cameras), lasers(lasers)
+Controller::Controller(Cameras &cameras, std::unordered_map<uint64_t, AtomArray&> atomArrays, Lasers lasers, uint64_t num_lasers)
+    : num_lasers(num_lasers), atomArrays(atomArrays), cameras(cameras), lasers(lasers)
 {
-    int init_size = cameras.size();
-    for (int i = 0; i < init_size; i++)
+    for (auto& [camera_id, camera_entity] : cameras)
     {
-        capture_shot.push(Camera_Entry{cameras.front(), 0, 0});
-        // laser_fire.push(Camera_Entry{cameras.front(), 0, 0});
-        cameras.pop();
+        capture_shot.push(Camera_Entry{camera_entity, 0, 0});
     }
 }
 
@@ -43,7 +40,7 @@ void Controller::add_latest_frame(uint64_t camera_id, Frame &frame)
 
     if (freshest_frame)
     {
-        if (freshest_frame.value() < frame.get_timestamp())
+        if (last_frames.at(freshest_frame.value()).get_timestamp() < frame.get_timestamp())
         {
             freshest_frame = frame.get_camera_id();
         }
@@ -54,7 +51,7 @@ void Controller::add_latest_frame(uint64_t camera_id, Frame &frame)
     }
 }
 
-void Controller::make_a_shot(uint64_t timestamp, Operation &operation)
+void Controller::fire_at_grid(uint64_t timestamp, Cam_Ref camera, Operation &operation)
 {
     if (!freshest_frame)
     {
@@ -66,8 +63,7 @@ void Controller::make_a_shot(uint64_t timestamp, Operation &operation)
     std::unordered_map<uint64_t, std::pair<int, int>> positions = curr_frame.get_positions();
     for (auto &[atom_id, coordinates] : positions)
     {
-        curr_laser.fire()
+        curr_laser.fire(atom_id, atomArrays.at(cameras.at(curr_frame.get_camera_id()).get().get_atomArray().get_atomArray_id()), coordinates.first, coordinates.second, operation);
     }
 
-    curr_laser.fire()
 }

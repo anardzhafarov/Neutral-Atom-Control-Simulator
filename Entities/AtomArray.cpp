@@ -1,6 +1,6 @@
 #include "AtomArray.hpp"
 
-AtomArray::AtomArray(int width, int height) : width(width), height(height)
+AtomArray::AtomArray(uint64_t atom_id, int width, int height) : atom_id(atom_id), width(width), height(height)
 {
     if (width <= 0 || height <= 0)
     {
@@ -77,6 +77,10 @@ bool AtomArray::move_atom(uint64_t atom_id, int x, int y)
     included.at(atom_id) = {x, y};
     grid[y][x] = atom_id;
     return true;
+}
+
+uint64_t AtomArray::get_atomArray_id() const {
+    return atom_id;
 }
 
 std::pair<int, int> AtomArray::get_coordinates(uint64_t atom_id) const

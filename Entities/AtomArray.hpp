@@ -12,13 +12,14 @@
 class AtomArray
 {
 private:
+    uint64_t atom_id;
     int width;
     int height;
     std::unique_ptr<std::unique_ptr<uint64_t[]>[]> grid;
     std::unordered_map<uint64_t, std::pair<int, int>> included;
 
 public:
-    AtomArray(int width, int height);
+    AtomArray(uint64_t atom_id, int width, int height);
     AtomArray(const AtomArray &) = delete;
     AtomArray &operator=(const AtomArray &) = delete;
     bool is_occupied(int x, int y) const;
@@ -26,6 +27,7 @@ public:
     bool add(uint64_t atom_id, int x, int y);
     bool move_atom(uint64_t atom_id, int x, int y);
     bool remove(uint64_t atom_id, int x, int y);
+    uint64_t get_atomArray_id() const;
     std::pair<int, int> get_coordinates(uint64_t atom_id) const;
     const std::unordered_map<uint64_t, std::pair<int, int>> &get_positions() const;
 };

@@ -10,12 +10,12 @@ class Laser
 {
 private:
     uint64_t laser_id;
-    AtomArray &atomArray;
 
 public:
-    Laser(uint64_t laser_id, AtomArray &atomArray);
+    Laser(uint64_t laser_id);
 
-    bool fire(uint64_t atom_id, int x, int y, const std::function<bool(AtomArray &, uint64_t, int, int)> &operation);
+    bool fire(uint64_t atom_id, AtomArray &atomArray, int x, int y,
+        const std::function<bool(AtomArray &, uint64_t, int, int)> &operation);
 };
 
 #endif // LASER_HPP

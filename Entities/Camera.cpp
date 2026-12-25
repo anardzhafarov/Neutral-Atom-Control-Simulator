@@ -12,3 +12,7 @@ uint64_t Camera::get_camera_id() const
 {
     return camera_id;
 }
+
+const AtomArray &Camera::get_atomArray() const {
+    return atomArray;
+}
