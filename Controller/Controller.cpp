@@ -107,7 +107,7 @@ void Controller::start(size_t num_camera_threads, size_t num_laser_threads) {
         laser_threads.emplace_back([this](std::stop_token stop_token) {
             while (!stop_token.stop_requested()) {
                 std::unique_lock lock_pending_operations(mtx_pending_operations);
-                cv_pending_operations.wait(lock_pending_operations, [this] {
+                cv_pending_operations.wait(lock_pending_operations, stop_token,[this] {
                     return !pending_operations.empty();
                 });
 
