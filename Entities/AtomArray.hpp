@@ -35,7 +35,7 @@ public:
     bool remove(uint64_t atom_id, int x, int y);
     uint64_t get_atomArray_id() const;
     std::pair<int, int> get_coordinates(uint64_t atom_id) const;
-    const std::unordered_map<uint64_t, std::pair<int, int>> &get_positions() const;
+    const std::unordered_map<uint64_t, std::pair<int, int>> get_positions() const;
 };
 
 #endif

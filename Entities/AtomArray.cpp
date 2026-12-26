@@ -104,7 +104,7 @@ std::pair<int, int> AtomArray::get_coordinates(uint64_t atom_id) const
     return included.at(atom_id);
 }
 
-const std::unordered_map<uint64_t, std::pair<int, int>> &AtomArray::get_positions() const
+const std::unordered_map<uint64_t, std::pair<int, int>> AtomArray::get_positions() const
 {
     std::shared_lock lock(mutex);
     return included;
