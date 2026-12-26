@@ -69,7 +69,7 @@ void Controller::fire_at_grid(uint64_t timestamp, uint64_t required_time,
         return;
     }
 
-    Laser curr_laser = free_lasers.front();
+    Laser& curr_laser = free_lasers.front();
     free_lasers.pop();
     busy_lasers.push(Busy_Laser{curr_laser, required_time + timestamp});
 

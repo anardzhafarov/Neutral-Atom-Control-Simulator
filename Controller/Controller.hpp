@@ -42,7 +42,7 @@ private:
         uint64_t atom_id;
         uint64_t atom_array_id;
         uint64_t required_time;
-        Operation& operation;
+        Operation operation;
     };
 
     std::queue<Pending_Operation> pending_commands;
